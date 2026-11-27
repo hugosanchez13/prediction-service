@@ -1,3 +1,6 @@
+//Aquí nos encargamos del modelo 
+
+const Prediction = require("../models/prediction.model")
 const ort = require("onnxruntime-node");
 const path = require("path");
 const fs = require("fs");
@@ -12,7 +15,7 @@ const normPath = path.join(
 const norm = JSON.parse(
  fs.readFileSync(normPath, "utf8")
 );
-let session;
+let session; /// aquí esta variable recibe la sesión de ONNX cuando initMOdel() termina de cargar el modelo
 // Inicializar el modelo
 async function initModel() {
  session = await ort.InferenceSession.create(modelPath);
@@ -55,8 +58,26 @@ async function predict(features) {
  // Devolver el consumo predicho
  return resultado[session.outputNames[0]].data[0];
 }
+
+//Aquí función para comprobar si el modelo esta cargado correctamente 
+function isModelReady(){
+
+   if (session){
+      return true;
+   }
+   return false;
+}
+
+async function savePrediction(datos) {
+   const documento = new Prediction(datos); //para crear el documento
+   const documentoGuardado = await documento.save();
+   return documentoGuardado;
+}
+
 module.exports = {
  initModel,
  getFeatures,
- predict
+ predict,
+ isModelReady,
+ savePrediction
 };
