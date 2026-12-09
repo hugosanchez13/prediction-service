@@ -1,6 +1,6 @@
 
 
-const mongoose = require('mongoose')
+const mongoose = require('mongoose');
 const app = require("./src/app");
 const predictionService = require(
  "./src/services/prediction.service"
@@ -12,7 +12,7 @@ async function iniciar() {
  app.listen(PORT, () => {
  console.log(`Servidor en http://localhost:${PORT}`);
  });
- mongoose.connect('mongodb://127.0.0.1:27017/prediction')
+ mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/prediction')
 .then(() => {
 console.log('Conexión a la base de datos establecida');
 }).catch(err => {
